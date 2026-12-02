@@ -4,6 +4,10 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from .views import (
     ActivoBajaAPIView,
+
+    ConsultaQRPublicaView,
+    ActivoQRView,
+    ActivoQRImagenView,
     FacturaDetailAPIView,
     FacturaListCreateAPIView,
     FacturaPropuestasAPIView,
@@ -24,6 +28,11 @@ urlpatterns = [
     path("auth/yo/", UsuarioActualAPIView.as_view(), name="auth-yo"),
 
     # Facturas
+
+    path("qr/consulta/<uuid:token>/", ConsultaQRPublicaView.as_view(), name="qr-consulta-publica"),
+    path("activos/<int:activo_id>/qr/", ActivoQRView.as_view(), name="activo-qr"),
+    path("activos/<int:activo_id>/qr/imagen/", ActivoQRImagenView.as_view(), name="activo-qr-imagen"),
+
     path("facturas/", FacturaListCreateAPIView.as_view(), name="factura-list-create"),
     path("facturas/<int:pk>/", FacturaDetailAPIView.as_view(), name="factura-detail"),
     path(

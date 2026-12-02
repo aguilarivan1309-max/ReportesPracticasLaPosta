@@ -1,0 +1,18 @@
+EVIDENCIA DE INTEGRACION - 2 de diciembre de 2026
+Rama: feature/tipos-bien-articulos
+
+Comando: docker compose -f Produccion/compose.yaml exec -T web python manage.py test --noinput -v 2
+
+test_rechazar_xml_sin_conceptos (inventario.test_conceptos_xml.ExtraccionConceptosXMLTests.test_rechazar_xml_sin_conceptos) ... ok
+
+----------------------------------------------------------------------
+Ran 99 tests in 12.097s
+
+OK
+Destroying test database for alias 'default' ('test_inventario_db')...
+
+Comando: python manage.py check
+System check identified no issues (0 silenced).
+
+Comando: python manage.py makemigrations --check --dry-run
+No changes detected

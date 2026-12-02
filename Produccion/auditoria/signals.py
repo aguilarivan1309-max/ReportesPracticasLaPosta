@@ -31,6 +31,11 @@ MODELOS_AUDITADOS = {
     "inventario.Componente",
     "inventario.ComponenteInstalado",
     "inventario.Movimiento",
+
+    "inventario.EtiquetaQR",
+
+
+
 }
 
 CAMPOS_IGNORADOS = {"id", "password", "last_login"}
