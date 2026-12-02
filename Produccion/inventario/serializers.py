@@ -5,7 +5,16 @@ from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
-from .models import Factura, Proveedor, PropuestaInventario, EtiquetaQR
+from .models import (
+    Factura, 
+    Proveedor,
+    PropuestaInventario,
+    EtiquetaQR, 
+    TipoBien,
+    Articulo,
+    EstadoActivo,
+    EstadoComponente,
+)
 from .inventario.validadores import validar_pdf, validar_xml
 from .lectura_xml import extraer_datos_factura
 from .servicios import datos_faltantes
@@ -248,3 +257,64 @@ class EtiquetaQRSerializer(serializers.ModelSerializer):
     @extend_schema_field(serializers.URLField())
     def get_url_publica(self, obj):
         return construir_url_qr(obj)
+
+class TipoBienSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = TipoBien
+        fields = [
+            "id",
+            "nombre",
+            "descripcion",
+            "modo_control",
+            "requiere_qr",
+            "permite_instalacion",
+            "activo",
+        ]
+        read_only_fields = ["id"]
+
+
+class ArticuloSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Articulo
+        fields = [
+            "id",
+            "tipo_bien",
+            "nombre",
+            "descripcion",
+            "marca",
+            "modelo",
+            "unidad_medida",
+            "activo",
+        ]
+        read_only_fields = ["id"]
+
+    def validate_tipo_bien(self, tipo_bien):
+        if not tipo_bien.activo:
+            raise serializers.ValidationError(
+                "No se pueden asociar artículos a un tipo de bien inactivo."
+            )
+        return tipo_bien
+
+
+class EstadoActivoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EstadoActivo
+        fields = [
+            "id",
+            "nombre",
+            "descripcion",
+            "activo",
+        ]
+        read_only_fields = ["id"]
+
+
+class EstadoComponenteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EstadoComponente
+        fields = [
+            "id",
+            "nombre",
+            "descripcion",
+            "activo",
+        ]
+        read_only_fields = ["id"]

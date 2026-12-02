@@ -18,7 +18,18 @@ from rest_framework.response import Response
 
 from .conceptos_xml import extraer_conceptos_factura
 from .servicios import dar_baja_activo, registrar_propuesta
-from .models import Factura, Proveedor, PropuestaInventario, Activo, EtiquetaQR, Movimiento
+from .models import (
+    Factura,
+    Proveedor,
+    PropuestaInventario,
+    Activo,
+    EtiquetaQR,
+    Movimiento,
+    TipoBien,
+    Articulo,
+    EstadoActivo,
+    EstadoComponente,
+)
 from .serializers import (
     ActivoBajaRespuestaSerializer,
     ActivoBajaSerializer,
@@ -28,6 +39,10 @@ from .serializers import (
     ProveedorSerializer,
     PropuestaInventarioSerializer,
     UsuarioActualSerializer,
+    TipoBienSerializer,
+    ArticuloSerializer,
+    EstadoActivoSerializer,
+    EstadoComponenteSerializer,
 )
 
 CENTAVOS = Decimal("0.01")
@@ -418,3 +433,61 @@ class ConsultaQRPublicaView(APIView):
         })
         response["Cache-Control"] = "no-store"
         return response
+# ---------------------------------------------------------------------------
+# Catálogos del inventario
+# ---------------------------------------------------------------------------
+
+class TipoBienListCreateAPIView(generics.ListCreateAPIView):
+    queryset = TipoBien.objects.all()
+    serializer_class = TipoBienSerializer
+
+
+class TipoBienDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = TipoBien.objects.all()
+    serializer_class = TipoBienSerializer
+
+    def perform_destroy(self, instance):
+        instance.activo = False
+        instance.save(update_fields=["activo"])
+
+
+class ArticuloListCreateAPIView(generics.ListCreateAPIView):
+    queryset = Articulo.objects.select_related("tipo_bien").all()
+    serializer_class = ArticuloSerializer
+
+
+class ArticuloDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Articulo.objects.select_related("tipo_bien").all()
+    serializer_class = ArticuloSerializer
+
+    def perform_destroy(self, instance):
+        instance.activo = False
+        instance.save(update_fields=["activo"])
+
+
+class EstadoActivoListCreateAPIView(generics.ListCreateAPIView):
+    queryset = EstadoActivo.objects.all()
+    serializer_class = EstadoActivoSerializer
+
+
+class EstadoActivoDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = EstadoActivo.objects.all()
+    serializer_class = EstadoActivoSerializer
+
+    def perform_destroy(self, instance):
+        instance.activo = False
+        instance.save(update_fields=["activo"])
+
+
+class EstadoComponenteListCreateAPIView(generics.ListCreateAPIView):
+    queryset = EstadoComponente.objects.all()
+    serializer_class = EstadoComponenteSerializer
+
+
+class EstadoComponenteDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = EstadoComponente.objects.all()
+    serializer_class = EstadoComponenteSerializer
+
+    def perform_destroy(self, instance):
+        instance.activo = False
+        instance.save(update_fields=["activo"])

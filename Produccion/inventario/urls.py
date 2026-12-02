@@ -19,6 +19,14 @@ from .views import (
     ProveedorDetailAPIView,
     ProveedorListCreateAPIView,
     UsuarioActualAPIView,
+    TipoBienListCreateAPIView,
+    TipoBienDetailAPIView,
+    ArticuloListCreateAPIView,
+    ArticuloDetailAPIView,
+    EstadoActivoListCreateAPIView,
+    EstadoActivoDetailAPIView,
+    EstadoComponenteListCreateAPIView,
+    EstadoComponenteDetailAPIView,
 )
 
 urlpatterns = [
@@ -54,4 +62,51 @@ urlpatterns = [
     # Proveedores
     path("proveedores/", ProveedorListCreateAPIView.as_view(), name="proveedor-list-create"),
     path("proveedores/<int:pk>/", ProveedorDetailAPIView.as_view(), name="proveedor-detail"),
+
+        # Catálogos del inventario
+
+    path(
+        "tipos-bien/",
+        TipoBienListCreateAPIView.as_view(),
+        name="tipo-bien-list-create",
+    ),
+    path(
+        "tipos-bien/<int:pk>/",
+        TipoBienDetailAPIView.as_view(),
+        name="tipo-bien-detail",
+    ),
+
+    path(
+        "articulos/",
+        ArticuloListCreateAPIView.as_view(),
+        name="articulo-list-create",
+    ),
+    path(
+        "articulos/<int:pk>/",
+        ArticuloDetailAPIView.as_view(),
+        name="articulo-detail",
+    ),
+
+    path(
+        "estados-activo/",
+        EstadoActivoListCreateAPIView.as_view(),
+        name="estado-activo-list-create",
+    ),
+    path(
+        "estados-activo/<int:pk>/",
+        EstadoActivoDetailAPIView.as_view(),
+        name="estado-activo-detail",
+    ),
+
+    path(
+        "estados-componente/",
+        EstadoComponenteListCreateAPIView.as_view(),
+        name="estado-componente-list-create",
+    ),
+    path(
+        "estados-componente/<int:pk>/",
+        EstadoComponenteDetailAPIView.as_view(),
+        name="estado-componente-detail",
+    ),
+    
 ]
