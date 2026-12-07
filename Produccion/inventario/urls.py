@@ -27,6 +27,10 @@ from .views import (
     EstadoActivoDetailAPIView,
     EstadoComponenteListCreateAPIView,
     EstadoComponenteDetailAPIView,
+    UbicacionListCreateAPIView,
+    UbicacionDetailAPIView,
+    ResponsableListCreateAPIView,
+    ResponsableDetailAPIView,
 )
 
 urlpatterns = [
@@ -108,5 +112,24 @@ urlpatterns = [
         EstadoComponenteDetailAPIView.as_view(),
         name="estado-componente-detail",
     ),
-    
+     path(
+        "ubicaciones/",
+        UbicacionListCreateAPIView.as_view(),
+        name="ubicacion-list-create",
+    ),
+    path(
+        "ubicaciones/<int:pk>/",
+        UbicacionDetailAPIView.as_view(),
+        name="ubicacion-detail",
+    ),
+    path(
+        "responsables/",
+        ResponsableListCreateAPIView.as_view(),
+        name="responsable-list-create",
+    ),
+    path(
+        "responsables/<int:pk>/",
+        ResponsableDetailAPIView.as_view(),
+        name="responsable-detail",
+    ),
 ]

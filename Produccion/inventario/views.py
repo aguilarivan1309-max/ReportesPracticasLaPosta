@@ -29,6 +29,8 @@ from .models import (
     Articulo,
     EstadoActivo,
     EstadoComponente,
+    Ubicacion,
+    Responsable,
 )
 from .serializers import (
     ActivoBajaRespuestaSerializer,
@@ -43,8 +45,9 @@ from .serializers import (
     ArticuloSerializer,
     EstadoActivoSerializer,
     EstadoComponenteSerializer,
+    UbicacionSerializer,
+    ResponsableSerializer,
 )
-
 CENTAVOS = Decimal("0.01")
 
 
@@ -491,3 +494,33 @@ class EstadoComponenteDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
     def perform_destroy(self, instance):
         instance.activo = False
         instance.save(update_fields=["activo"])
+class UbicacionListCreateAPIView(generics.ListCreateAPIView):
+    queryset = Ubicacion.objects.select_related(
+        "ubicacion_padre"
+    ).all()
+    serializer_class = UbicacionSerializer
+
+
+class UbicacionDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Ubicacion.objects.select_related(
+        "ubicacion_padre"
+    ).all()
+    serializer_class = UbicacionSerializer
+
+    def perform_destroy(self, instance):
+        instance.activo = False
+        instance.save(update_fields=["activo"])
+
+class ResponsableListCreateAPIView(generics.ListCreateAPIView):
+    queryset = Responsable.objects.all()
+    serializer_class = ResponsableSerializer
+
+
+class ResponsableDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Responsable.objects.all()
+    serializer_class = ResponsableSerializer
+
+    def perform_destroy(self, instance):
+        instance.activo = False
+        instance.save(update_fields=["activo"])
+        

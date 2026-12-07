@@ -14,6 +14,8 @@ from .models import (
     Articulo,
     EstadoActivo,
     EstadoComponente,
+    Ubicacion,
+    Responsable,
 )
 from .inventario.validadores import validar_pdf, validar_xml
 from .lectura_xml import extraer_datos_factura
@@ -315,6 +317,58 @@ class EstadoComponenteSerializer(serializers.ModelSerializer):
             "id",
             "nombre",
             "descripcion",
+            "activo",
+        ]
+        read_only_fields = ["id"]
+class UbicacionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Ubicacion
+        fields = [
+            "id",
+            "nombre",
+            "descripcion",
+            "ubicacion_padre",
+            "activo",
+        ]
+        read_only_fields = ["id"]
+
+    def validate_ubicacion_padre(self, padre):
+        if padre is None:
+            return padre
+
+        if not padre.activo:
+            raise serializers.ValidationError(
+                "No se puede asignar una ubicación padre inactiva."
+            )
+
+        if self.instance and padre.pk == self.instance.pk:
+            raise serializers.ValidationError(
+                "Una ubicación no puede ser su propia ubicación padre."
+            )
+
+        # Evitar ciclos en la jerarquía de ubicaciones.
+        ubicacion_actual = padre
+
+        while ubicacion_actual is not None:
+            if self.instance and ubicacion_actual.pk == self.instance.pk:
+                raise serializers.ValidationError(
+                    "La asignación generaría un ciclo en la jerarquía."
+                )
+
+            ubicacion_actual = ubicacion_actual.ubicacion_padre
+
+        return padre
+
+
+class ResponsableSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Responsable
+        fields = [
+            "id",
+            "nombre",
+            "apellidos",
+            "numero_empleado",
+            "correo",
             "activo",
         ]
         read_only_fields = ["id"]
