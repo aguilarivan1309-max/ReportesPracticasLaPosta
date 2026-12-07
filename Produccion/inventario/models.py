@@ -236,6 +236,17 @@ class Responsable(models.Model):
 
 
 class Activo(models.Model):
+    class PlantillaQR(models.TextChoices):
+        GRANDE = "grande", "Grande, 8 × 5 cm (monitor, gabinete o impresora)"
+        MEDIANA = "mediana", "Mediana, 6 × 4 cm (laptop o equipo mediano)"
+        PEQUENA = "pequena", "Pequeña, 4 × 3 cm (accesorios)"
+
+    plantilla_qr = models.CharField(
+        max_length=10, choices=PlantillaQR.choices, default=PlantillaQR.MEDIANA,
+        verbose_name="Tamaño de etiqueta",
+        help_text="Selecciona el tamaño según el espacio disponible en el dispositivo.",
+    )
+
     numero_inventario = models.CharField(
         max_length=50,
         unique=True,
